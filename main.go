@@ -11,5 +11,5 @@ import (
 func main() {
 	bootstrap.Run(rpc.CONTENT_RPC_SERVER, func(option ...server.Option) server.Server {
 		return contentservice.NewServer(new(ContentServiceImpl), option...)
-	}, bootstrap.WithServerMiddleware(middleware.RpcServerMiddleware))
+	}, bootstrap.WithServerMiddleware(middleware.RpcServerMiddleware, middleware.TxServerMiddleware))
 }
